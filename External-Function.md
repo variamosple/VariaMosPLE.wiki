@@ -1,7 +1,7 @@
 # Requirements
 
 * Postman (or any other for using APIs)
-* Learn how VariaMos works ([here](https://github.com/mauroagudeloz/VariaMosPLE/wiki/How-it-works))
+* Learn how VariaMos works ([here](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works))
 * Learn how Clean Architecture works ([here](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html))
 
 # To create new external functions
@@ -15,13 +15,13 @@ In order to create external functions you must take the following into consider:
 1. Identify the id of the language to which you will assign the external function. You can find the language id by following these steps
    * Enter the site https://variamos.azurewebsites.net.
    * First click on Setting
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%201.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%201.png)
    * Select language
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%202.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%202.png)
    * Click on Update Language
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%203.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%203.png)
    * Identify the id of the language 
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%204.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%204.png)
 
 1. Use postman and create a new request with the following specification.
 
@@ -48,12 +48,12 @@ In order to create external functions you must take the following into consider:
 4. To finish click on send for create new external function.
 5. Make sure your microservice is public so that VariaMos can access it. 
 
-**Note**: When adding a new deployment artifact to the VariaMos architecture, register the port used and make sure not to use a port that is already registered.  To view and register the used ports click [here](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Ports-used-in-the-deployment-architecture). 
+**Note**: When adding a new deployment artifact to the VariaMos architecture, register the port used and make sure not to use a port that is already registered.  To view and register the used ports click [here](https://github.com/variamosple/VariaMosPLE/wiki/Ports-used-in-the-deployment-architecture). 
 
 # To visualize a complete example: 
 
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%205.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%205.png)
 
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%206.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%206.png)
 
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%207.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20ExternalFunction/CreateExtF%207.png)

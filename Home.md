@@ -12,7 +12,7 @@ VariaMos can be used in different roles:
 
 What would you like to do in VariaMos?
 
-* Would you like to create a product line? Create [here.](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Create-product-line)
-* Would you like to create a new language? Create [here.](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Create-a-new-language)
-* Would you like to extend the core capabilities? Extend the core [here.](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Extend-Core-Capabilities)
+* Would you like to create a product line? Create [here.](https://github.com/variamosple/VariaMosPLE/wiki/Create-product-line)
+* Would you like to create a new language? Create [here.](https://github.com/variamosple/VariaMosPLE/wiki/Create-a-new-language)
+* Would you like to extend the core capabilities? Extend the core [here.](https://github.com/variamosple/VariaMosPLE/wiki/Extend-Core-Capabilities)
 

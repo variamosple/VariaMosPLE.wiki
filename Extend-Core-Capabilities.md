@@ -3,12 +3,12 @@
 * NodeJS
 * Git
 * Visual Studio Code (or any other IDE)
-* Learn how VariaMos works ([here](https://github.com/mauroagudeloz/VariaMosPLE/wiki/How-it-works))
+* Learn how VariaMos works ([here](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works))
 * Learn how Clean Architecture works ([here](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html))
 
 # To create new capabilities or modify existing ones in the core
  
-1. Download the core VariaMosPLE from [this repository.](https://github.com/mauroagudeloz/VariaMosPLE) 
+1. Download the core VariaMosPLE from [this repository.](https://github.com/variamosple/VariaMosPLE) 
 1. Open the VariaMosPLE in your IDE, the default folder name is VARIAMOSPLE-master, you can keep it or change it. 
 1. On the path _`<yourPathName>/`_ execute the command `npm install`
 1. On the path _`<yourPathName>/`_ execute the command `npm run start`

@@ -63,7 +63,7 @@ Example:
 
 VariamosPLE allows, from the abstract syntax and the concrete syntax of the language, define complex styles like the next figure.
  
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20Language/Complex%20style%20element.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20Language/Complex%20style%20element.png)
 
 ### Shapes
 To draw figures you must use the Path tag within which you can draw lines, ellipses among others.

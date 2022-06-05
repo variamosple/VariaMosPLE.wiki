@@ -19,13 +19,13 @@ An element is specified as follows:
   },
 ```
 
-You can see the property specification [here.](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Properties-definition)
+You can see the property specification [here.](https://github.com/variamosple/VariaMosPLE/wiki/Properties-definition)
 
 
 * **Restrictions**
 
 
-Restrictions are constructed in a standardized and general way for all languages. You can see the restrictions specification [here](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Restrictions-definition). 
+Restrictions are constructed in a standardized and general way for all languages. You can see the restrictions specification [here](https://github.com/variamosple/VariaMosPLE/wiki/Restrictions-definition). 
 
 
 * **Relationships**
@@ -254,6 +254,6 @@ under construction
 ***
 
 ### Are you ready to create a language? 
-Let's do it, click [here.](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Create-a-new-language)
+Let's do it, click [here.](https://github.com/variamosple/VariaMosPLE/wiki/Create-a-new-language)
 
 

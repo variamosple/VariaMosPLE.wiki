@@ -2,7 +2,7 @@ VariamosPLE allows, from the abstract syntax and the concrete syntax of the lang
 
 Take for example the feature language where you want the relationship between two features to be represented differently according to the type of relationship (Mandatory, Optional, Includes, etc.) as shown in the following figure.
 
-![](https://github.com/mauroagudeloz/variamos_images/blob/main/Create%20Language/Style%20relationships%20linked%20property.png)
+![](https://github.com/variamosple/variamos_images/blob/main/Create%20Language/Style%20relationships%20linked%20property.png)
 
 To do this, in the abstract language, the property (in this case Type) with the possible values (Mandatory,Optional,Includes,Excludes,IndividualCardinality) must be defined in the relationship between the characteristics.
 

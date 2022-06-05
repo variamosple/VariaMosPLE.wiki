@@ -1,4 +1,4 @@
-![VariaMos](https://github.com/mauroagudeloz/VariaMosPLE/blob/master/src/Addons/images/VariaMosLogo.png)
+![VariaMos](https://github.com/variamosple/VariaMosPLE/blob/main/src/Addons/images/VariaMosLogo.png)
 
 # Welcome to the VariaMos wiki!
 

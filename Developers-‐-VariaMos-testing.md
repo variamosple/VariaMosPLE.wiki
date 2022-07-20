@@ -1,4 +1,4 @@
-# Welcome to the Testing wiki of VariaMosPLE!
+# VariaMos testing
 
 VariaMos is a tool that is continuously and incrementally built through research results into a single tool that allows engineering and simulation of systems and families of systems (Self-Adaptive).
 

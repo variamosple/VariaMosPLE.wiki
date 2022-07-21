@@ -149,7 +149,7 @@ cd .\VariaMosPLE\
 ```
 
 ```console
-git checkout origin/unit_testing
+git checkout origin/main
 ```
 
 ```console
@@ -214,17 +214,17 @@ npm start
 Then open a new terminal in your project repository and use the command : 
 
 ```console
-cypress run
+npx cypress run
 ``` 
 
 To have a test with headed browser run the command : 
 ```console
-cypress run --headed
+npx cypress run --headed
 ``` 
 
 To prevent the browser from quitting run the command : 
 ```console
-cypress run --headed --no-exit
+npx cypress run --headed --no-exit
 ``` 
 
 To see more options, please visit the [official documentation](https://docs.cypress.io/guides/guides/command-line#Commands) on the Cypress website.

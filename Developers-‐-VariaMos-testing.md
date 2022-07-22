@@ -14,6 +14,8 @@ This wiki shows how to setup the developping environment to be able in particula
 
 ### Prerequisite
 
+You need to have the following installed :
+
 - [Git](https://git-scm.com/) 
 - [Node.js](https://nodejs.org/en/)
 

@@ -126,7 +126,7 @@ This job builds the app
 
 #### deploy
 
-This jobs deploys the app
+This job deploys the app
 ## Setup
 
 ### Prerequisite

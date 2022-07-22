@@ -156,7 +156,7 @@ git checkout origin/main
 npm install
 ```
 
-## Launching Unit Tests with [Jest](https://jestjs.io/)
+## Unit Tests with [Jest](https://jestjs.io/)
 
 To run the tests related to modified files since the last commit use the command :
 ```console
@@ -182,7 +182,7 @@ To see more options, please visit the [official documentation](https://jestjs.io
 
 Once the tests with coverage are done, you can visit the report at /coverage/lcov-report/index.html
 
-## Launching Mutation Tests with [Stryker](https://stryker-mutator.io/)
+## Mutation Tests with [Stryker](https://stryker-mutator.io/)
 
 To run the mutation tests you can use the command : 
 
@@ -204,7 +204,7 @@ To see more options, please visit the [official documentation](https://stryker-m
 Once the mutation tests are done you can consult the report at /reports/mutation/mutation.html
 
 
-## Launching E2E Tests with [Cypress](https://www.cypress.io/)
+## End-to-End Tests with [Cypress](https://www.cypress.io/)
 
 To run the end-to-end tests you have to start the application with the command : 
 
@@ -230,6 +230,27 @@ npx cypress run --headed --no-exit
 To see more options, please visit the [official documentation](https://docs.cypress.io/guides/guides/command-line#Commands) on the Cypress website.
 
 Once the E2E tests are done, you will find a video in the folder /cypress/videos
+
+### Testing Playground
+
+I highly recommand using [Testing Playground](https://testing-playground.com/) when coding end-to-end test with cypress. It has a Firefox and Chrome extension so you can have 'good testing practices' and avoid mistakes. On the example below, the suggested query is 
+
+```
+screen.getByRole('listitem', {
+  name: /project management/i
+})
+``` 
+We should write this in our cypress test as :
+
+```
+cy.findByRole('listitem', {
+  name: /project management/i
+})
+``` 
+
+![image](https://user-images.githubusercontent.com/91114817/180399758-a394a778-390e-4407-b8a2-9e7aa3c8a2ab.png)
+
+
 
 ### Cypress Dashboard
 

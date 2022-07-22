@@ -200,7 +200,7 @@ Moreover, you will have the possibility to see a screenshot or a video of what w
 
 #### Additional content
 
-You can take a look to [my youtube videos](youtube) which will give you more details.
+You can take a look to [my youtube videos](https://youtu.be/PN-RaTo1iD0) which will give you more details.
 
 
 ## Configuration

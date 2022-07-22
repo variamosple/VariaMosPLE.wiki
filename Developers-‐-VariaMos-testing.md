@@ -136,7 +136,7 @@ This job deploys the app
 
 ### Clone directory
 
-You can clone this repository with this command :
+You can clone this repository in the directory you want to make the installation with this command in the terminal:
 ```console
 git clone https://github.com/WilliamsiNFINITE/VariaMosPLE.git
 ```

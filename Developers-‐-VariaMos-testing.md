@@ -251,9 +251,7 @@ npx cypress run --record --key 39e6749b-822a-4c03-8157-1c881620f6ef
 Make sure the application is running in an other terminal with the command
 ```comand
 npm start
-```
- 
-I also suggest to refer to [this page](https://github.com/WilliamsiNFINITE/VariaMosPLE/wiki#launching-e2e-tests-with-cypress) of the wiki about the tests. 
+``` 
 
 ##### Github Action
 

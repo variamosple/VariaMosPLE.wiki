@@ -72,7 +72,7 @@ Once the tests with coverage are done, you can visit the report at /coverage/lco
 To run the mutation tests you can use the command : 
 
 ```console
-stryker run
+npx stryker run
 ```
 
 Mutation testing can take a while depending on the file your are testing, the number of tests and mutants. With my [current configuration](https://github.com/WilliamsiNFINITE/VariaMosPLE/wiki#more), 197 tests and 3384 mutants the running time was 9 hours 36 minutes 46 seconds.  
@@ -81,7 +81,7 @@ To reduce the running time, try to run mutation tests on specific directory. For
 
 
 ```console
-stryker run --mutate src/Addons/**/*.ts  
+npx stryker run --mutate src/Addons/**/*.ts  
 ```
 
 To see more options, please visit the [official documentation](https://stryker-mutator.io/docs/stryker-js/configuration/) on the Stryker website.

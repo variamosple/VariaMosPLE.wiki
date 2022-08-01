@@ -118,7 +118,7 @@ Once the E2E tests are done, you will find a video in the folder /cypress/videos
 
 ### Testing Playground
 
-I highly recommand using [Testing Playground](https://testing-playground.com/) when coding end-to-end test with cypress. It has a Firefox and Chrome extension so you can have 'good testing practices' and avoid mistakes. On the example below, the suggested query is 
+I highly recommand using [Testing Playground](https://testing-playground.com/) when coding end-to-end tests with cypress. It has a Firefox and Chrome extension so you can have 'good testing practices' and avoid mistakes. On the example below, the suggested query is 
 
 ```typescript
 screen.getByRole('listitem', {

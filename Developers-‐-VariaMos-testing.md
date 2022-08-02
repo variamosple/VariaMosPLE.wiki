@@ -211,7 +211,8 @@ Because it uses jest test runner, to run the acceptance test, you can use the sa
 ```console
 npm test
 ```
-Be concious that there are two different files to modify for one test. There is a *.feature file in which you will find the instruction for the test written in Gerhkin syntax and one *.specs.js file in which you will find the corresponding instruction written in javascript.
+Be concious that there are two different files to modify for one test. There is a *.feature file in which you will find the instruction for the test written in Gerhkin syntax and one *.specs.js file in which you will find the corresponding instruction written in javascript. 
+Note that, in the *.feature files, only scenarios with the label @included will be tested. 
 
 You can find more information on the Gherkin syntax [here](https://cucumber.io/docs/gherkin/)
 

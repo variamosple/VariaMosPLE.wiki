@@ -321,7 +321,7 @@ Then you will be able to run the different workflows
 
 ### Jobs
 
-Each following jobs can be found in the file .github/workflows/main_VariaMos.yaml
+Each following jobs can be found in the file .github/workflows/main_VariaMos.yaml. The easiest way to disable a job is to comment it.
 
 
 #### megalinter

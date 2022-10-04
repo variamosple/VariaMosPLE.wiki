@@ -321,7 +321,14 @@ Then you will be able to run the different workflows
 
 ### Jobs
 
-Each following jobs can be found in the file .github/workflows/main_VariaMos.yaml. The easiest way to disable a job is to comment it.
+Each following jobs can be found in the file .github/workflows/main_VariaMos.yaml. The easiest way to disable a job is to comment it or to add the line "if: ${{ false }}". after the name of the job like this :
+
+```yaml
+jobs:
+  megalinter:
+    name: MegaLinter
+    if: ${{ false }}  # disable for now
+```
 
 
 #### megalinter

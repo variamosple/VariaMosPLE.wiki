@@ -92,4 +92,38 @@ if you need assign more than one element
 }
 ```
 
+* **Parent child**, this restriction defines the parents that allow a given child
+
+```json
+{
+  "restrictions": {
+    ...
+    "parent_child": [
+      {
+        "childElement": "<nameOfChildElement>",
+        "parentElement": ["<nameOfParentElement 1>", "<nameOfParentElement 2>", "<nameOfParentElement N>"] //add null to this array if the child not requires parent
+      },
+      ... 
+    ]
+  }
+}
+```
+
+Example: 
+
+
+```json
+{
+  "restrictions": {
+    ...
+    "parent_child": [
+      {
+        "childElement": "Class",
+        "parentElement": [null, "Package"] 
+      }
+    ]
+  }
+}
+```
+
 If you need to create more restrictions, you can read [this guide](https://github.com/mauroagudeloz/VariaMosPLE/wiki/Create-Restrictions)

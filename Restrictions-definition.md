@@ -96,8 +96,7 @@ if you need assign more than one element
 
 ```json
 {
-  "restrictions": {
-    ...
+  "restrictions": { 
     "parent_child": [
       {
         "childElement": "<nameOfChildElement>",
@@ -114,8 +113,7 @@ Example:
 
 ```json
 {
-  "restrictions": {
-    ...
+  "restrictions": { 
     "parent_child": [
       {
         "childElement": "Class",

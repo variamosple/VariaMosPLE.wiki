@@ -15,3 +15,4 @@
 * [Technical architecture](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works#technical-architecture)
 * [Architecture extension points](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works#architecture-extension-points)
 * [Functional features](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works#functional-features)
+* [Authorization & Authentication](https://github.com/variamosple/VariaMosPLE/wiki/How-it-works#authorization--authentication)

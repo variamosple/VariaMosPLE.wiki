@@ -9,11 +9,11 @@ Once the application has all the permissions together with the user information,
 Verb | POST
 -- | --
 URL | /signup/
-Payload | {   email: 'email@email.com',  name: 'John Smith'}
-Response | { 	user: {id: 1, name: 'John Smith'	  },	permissions: [	  { id: 1, name: 'Settings'}	]}
+Payload | ```{ email: 'email@email.com', name: 'John Smith' } ```
+Response | ```{ user: { id: 1, name: 'John Smith' }, permissions: [ { id: 1, name: 'Settings' } ] }```
 
 ### Local Storage Management
 Item | Description | Content
 -- | -- | --
-currentUserProfile | This item contains all the user information gathered from the Google authentication | {"googleId":"113994333450415707380","imageUrl":"https://lh3.googleusercontent.com/a/AEdFTp4GAuXNcCRAOZ_3vJN4MECdgxpgb0WSW4jr2PDg_A=s96-c","email":"john.smith@starmedia.com","name":"John Smith","givenName":"John","familyName":"Smith"}
-userPermissions | This item will store the user information together with the user permissions from the Database | {“userId”: 3, “permission”: [{"id": 1,"name": "Create languages"},{"id": 2,"name": "Aprobe languages"},{"id": 3,"name": "Create product lines"}]}
+currentUserProfile | This item contains all the user information gathered from the Google authentication | ```{"googleId":"113994333450415707380","imageUrl":"https://lh3.googleusercontent.com/a/AEdFTp4GAuXNcCRAOZ_3vJN4MECdgxpgb0WSW4jr2PDg_A=s96-c","email":"john.smith@starmedia.com","name":"John Smith","givenName":"John","familyName":"Smith"}```
+userPermissions | This item will store the user information together with the user permissions from the Database | ```{“userId”: 3, “permission”: [{"id": 1,"name": "Create languages"},{"id": 2,"name": "Aprobe languages"},{"id": 3,"name": "Create product lines"}]}```

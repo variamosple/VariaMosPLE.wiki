@@ -8,7 +8,7 @@ Once the application has all the permissions together with the user information,
 
 Verb | POST
 -- | --
-URL | /signup/
+URL | `/signup/`
 Payload | ```{ email: 'email@email.com', name: 'John Smith' } ```
 Response | ```{ user: { id: 1, name: 'John Smith' }, permissions: [ { id: 1, name: 'Settings' } ] }```
 

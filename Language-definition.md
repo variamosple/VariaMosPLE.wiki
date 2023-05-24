@@ -248,7 +248,7 @@ Below is the complete specification of the concrete syntax.
 }
 ```
 
-MxGraph examples:
+Styles examples and guides:
 
 [Examples](https://jgraph.github.io/mxgraph/javascript/index.html)
 

@@ -249,7 +249,15 @@ Below is the complete specification of the concrete syntax.
 ```
 
 MxGraph examples:
+
+[Examples](https://jgraph.github.io/mxgraph/javascript/index.html)
+
 [Relationships styles](https://viewer.diagrams.net/index.html?highlight=0000ff&edit=_blank&layers=1&nav=1&title=Edges#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D0B4zVL0rHadsoNXFoanR6eUhyUG8%26export%3Ddownload)
+
+[Styles in Draw.io](https://desk.draw.io/support/solutions/articles/16000067798-how-to-customize-shapes-)
+
+
+[Create and edit complex custom shapes](https://drawio.freshdesk.com/support/solutions/articles/16000052874-create-and-edit-complex-custom-shapes)
 
 ## Definition of semantics
 under construction

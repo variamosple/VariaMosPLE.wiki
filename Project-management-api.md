@@ -20,6 +20,7 @@ Exception response | `Http response code 40x, body: {message:«message error»}`
 * Add name attribute in table project.
 
 ### Get project 
+Parameter | Value
 -- | --
 Verb|	GET
 URL|	/getproject/«projectid»
@@ -52,19 +53,7 @@ Parameter | Value
 Verb|	PUT
 URL|	/shareproject/«projectid»
 Authentication| Bearer 
-Payload|	{
-	"users": [
-		{
-			"userId": «user id»,
-			"permissionIds": [«permission ids»]
-		},
-		{
-			"userId": «user id»,
-			"permissionIds": [«permission ids»]
-		},
-		...
-	]
-}
+Payload| `{"users": [{"userId": «user id»,"permissionIds": [«permission ids»]},...]}`
 Response|	200 OK
 Exception response| Http response code 40x, body: {message:«message error»}
 
@@ -77,16 +66,7 @@ Parameter | Value
 Verb|	GET
 URL|	/usersproject/«projectid»
 Authentication| Bearer 
-Response|	
-{
-	"users": [
-		{
-			"userId": «user id»,
-			"permissionIds": [«permission ids»]
-		}, 
-		...
-	]
-} 
+Response|`{"users": [{"userId": «user id»,"permissionIds": [«permission ids»]},...]}` 
 Exception response| Http response code 40x, body: {message:«message error»}
 
 Load content only if the user is authenticated and the project is either owned by the user or shared with them.
@@ -98,12 +78,7 @@ Parameter | Value
 Verb|	GET
 URL|	/finduser/«user email»
 Authentication| Bearer 
-Response|	
-{
-	"userId": «user id»,
-	"userName": «user name»,
-	"userEmail": «user email»
-}
+Response|`{"userId": «user id», "userName": «user name», "userEmail": «user email»}`
 Exception response| Http response code 40x, body: {message:«message error»}
 
 Load content only if the user is authenticated.
@@ -114,16 +89,7 @@ Parameter | Value
 Verb|	GET
 URL|	/permissionproject
 Authentication| Bearer 
-Response|	
-{
-	[
-		{
-			"permissionId": «permission id»,
-			"permissionName": «permission name» 
-		},
-		...
-	]
-}
+Response|`{[{"permissionId": «permission id»,"permissionName": «permission name»},...]}`
 Exception response| Http response code 40x, body: {message:«message error»}
 
 Load content only if the user is authenticated.

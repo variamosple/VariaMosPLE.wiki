@@ -10,9 +10,8 @@ Verb | `GET`
 Authentication| `Bearer` 
 Response | ```{ "projects": [ { "id": 1, "name": "Project 1" }, { "id": 2, "name": "Project 2" }, ...] }```
 Exception response | `Http response code 40x, body: {message:«message error»}`
-
 * Load only if user is authenticated.
-* Get user projects (own and shared).
+* Get user's projects (own and shared).
 
 **Notes:**
 * Add name attribute in table project.

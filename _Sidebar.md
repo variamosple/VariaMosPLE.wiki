@@ -8,6 +8,7 @@
     * [Relationship styles](https://github.com/variamosple/VariaMosPLE/wiki/Relationship-styles)
     * [Create external function](https://github.com/variamosple/VariaMosPLE/wiki/External-Function)
     * [Define a Language's Semantics](https://github.com/variamosple/VariaMosPLE/wiki/Semantic-Specification)
+    * [Writing and Running Queries](https://github.com/variamosple/VariaMosPLE/wiki/Writing-and-Running-Queries)
 * [Extend VariaMos base capabilities (for core developers)](https://github.com/variamosple/VariaMosPLE/wiki/Extend-Core-Capabilities)
 
 ### How it works

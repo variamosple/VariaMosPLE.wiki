@@ -260,7 +260,7 @@ Styles examples and guides:
 [Create and edit complex custom shapes](https://drawio.freshdesk.com/support/solutions/articles/16000052874-create-and-edit-complex-custom-shapes)
 
 ## Definition of semantics
-under construction
+Please see [here](https://github.com/variamosple/VariaMosPLE/wiki/Semantic-Specification) for a description of how to define a language's semantics.
 
 ***
 

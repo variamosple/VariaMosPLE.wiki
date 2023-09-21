@@ -9,13 +9,60 @@ Once such a formalization of the language has been constructed, it is possible t
 
 # A first example - Feature Models
 
-<img src="https://github.com/variamosple/VariaMosPLE/assets/91380506/34acc384-2a57-498e-b589-138df5b54ad7" width="400">
+![Screenshot from 2023-09-21 22-19-26](https://github.com/variamosple/VariaMosPLE/assets/91380506/bf29e777-47a0-478a-9fd9-43d085ef5380)
 
 Feature models have well defined semantics that have been presented in many occasions in the literature. For now, we will not delve into the attributes extension to these models, nor into the semantics of individual cardinalities for features, though both can be expressed (the reason for this omission is that not only does this bring added complexity but it also has implications for solver behavior when enumerating solutions).
 
+The figure above presents a feature model with an intentional defects (it is in fact void). To able to detect these defects through automated analysis we must be able to express the semantics of the different types of constructions that exist within feature models. Let us then first consider the abstract syntax of the language so that we can have a clearer picture of the constituent components of Feature Models.
+
+```jsonc
+{
+    "elements": {
+      "Bundle": {"properties": [...,{"name": "Type","possibleValues": "And,Or,Xor,Range",...},...]},
+      "RootFeature": {"properties": [...,{"name": "Selected",...}]},
+      "AbstractFeature": {"properties": [...,{"name": "Selected",...}]},
+      "ConcreteFeature": {
+        "properties": [...,{"name": "Selected",...}]}
+    },
+    "relationships": {
+      "Bundle_Feature": {"source": "Bundle","target": ["AbstractFeature","ConcreteFeature"],...},
+      "RootFeature_Bundle": {"source": "RootFeature","target": ["Bundle"],...},
+      "RootFeature_Feature": {
+        "source": "RootFeature", "target": ["AbstractFeature","ConcreteFeature"],
+        "properties": [
+          {
+            "name": "Type",
+            "possibleValues": "Mandatory,Optional,Includes,Excludes,..."
+          },...
+        ]
+      },
+      "AbstractFeature_Bundle": {"source": "AbstractFeature","target": ["Bundle"],...},
+      "ConcreteFeature_Bundle": {"source": "ConcreteFeature","target": ["Bundle"],...},
+      "AbstractFeature_Feature": {
+        "source": "AbstractFeature", "target": ["AbstractFeature","ConcreteFeature"],
+        "properties": [
+          {
+            "name": "Type",
+            "possibleValues": "Mandatory,Optional,Includes,Excludes,..."
+          },...
+        ]
+      },
+      "ConcreteFeature_Feature": {
+        "source": "ConcreteFeature", "target": ["ConcreteFeature","AbstractFeature"],
+        "properties": [
+          {
+            "name": "Type",
+            "possibleValues": "Mandatory,Optional,Includes,Excludes,..."
+          },...
+        ]
+      }
+    }
+  }
+```
 
 
-## An example case - RECOCOS
+
+# An example case - RECOCOS
 
 We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.
 
@@ -50,7 +97,7 @@ Here is an abbreviated version of the abstract syntax including the primary elem
 
 On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our goal is to provide a representation in logic for each semantically significant element of the model.
 
-## Building the semantics specification JSON
+## Building the RECOCOS semantics specification JSON
 
 The JSON we must construct is composed of a series of attributes that define how the translations are to be carried out. We will analyze step by step how to write the translation rules for this language by going over the complete example of the RECOCOS language.
 

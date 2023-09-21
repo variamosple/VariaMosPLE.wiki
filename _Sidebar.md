@@ -7,6 +7,7 @@
     * [Element styles](https://github.com/variamosple/VariaMosPLE/wiki/Element-styles)
     * [Relationship styles](https://github.com/variamosple/VariaMosPLE/wiki/Relationship-styles)
     * [Create external function](https://github.com/variamosple/VariaMosPLE/wiki/External-Function)
+    * [Define a Language's Semantics](https://github.com/variamosple/VariaMosPLE/wiki/Semantic-Specification)
 * [Extend VariaMos base capabilities (for core developers)](https://github.com/variamosple/VariaMosPLE/wiki/Extend-Core-Capabilities)
 
 ### How it works

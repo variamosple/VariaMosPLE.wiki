@@ -60,7 +60,9 @@ The figure above presents a feature model with an intentional defects (it is in 
   }
 ```
 
+On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our goal is to provide a representation in logic for each semantically significant element of the model.
 
+## Defining the translation for elements.
 
 # An example case - RECOCOS
 
@@ -95,7 +97,7 @@ Here is an abbreviated version of the abstract syntax including the primary elem
 }
 ```
 
-On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our goal is to provide a representation in logic for each semantically significant element of the model.
+Once again, on the basis of this abstract syntax we can begin to construct the representation of our model in CLIF.
 
 ## Building the RECOCOS semantics specification JSON
 

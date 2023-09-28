@@ -79,33 +79,31 @@ In general, when it comes to the elements themselves, we use their translation a
 Let's now examine how we translate the three types of features available in our Feature Model:
 
 ```json
-{
-  "elementTypes": [
-    "ConcreteFeature",
-    "RootFeature",
-    "AbstractFeature"
-  ],
-  "elementTranslationRules": {
-    "RootFeature": {
-      "param": "F",
-      "constraint": "(and (bool UUID_F) (= UUID_F 1))",
-      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
-      "deselectedConstraint": "(= 0 1)"
-    },
-    "AbstractFeature": {
-      "param": "F",
-      "constraint": "(bool UUID_F)",
-      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
-      "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
-    },
-    "ConcreteFeature": {
-      "param": "F",
-      "constraint": "(bool UUID_F)",
-      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
-      "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
-    }
+"elementTypes": [
+  "ConcreteFeature",
+  "RootFeature",
+  "AbstractFeature"
+],
+"elementTranslationRules": {
+  "RootFeature": {
+    "param": "F",
+    "constraint": "(and (bool UUID_F) (= UUID_F 1))",
+    "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+    "deselectedConstraint": "(= 0 1)"
+  },
+  "AbstractFeature": {
+    "param": "F",
+    "constraint": "(bool UUID_F)",
+    "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+    "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
+  },
+  "ConcreteFeature": {
+    "param": "F",
+    "constraint": "(bool UUID_F)",
+    "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+    "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
   }
-}
+},
 ```
 Here we first define an attribute `elementTypes` that contains a list of all the element types that are to be translated. Note that we have not yet talked about the bundles, since they are translated in a different manner. So, for now, we focus primarily only on the features.
 With this done, we define the `elementTranslationRules`, an object whose attributes define how each of the element types define before in the `elementTypes` list is translated into a CLIF sentence. Considering what was mentioned before, it should be clear that each feature type has its own equation template. In this case we prepend `UUID_` to the template since translations into the solvers require that we guarantee that a letter is the first character of a variable, moreover, for SWI-Prolog in particular, it must be a capital letter, hence we simply add this prefix to ensure that everything is represented correctly for the solvers. *NOTE: This is a temporary restriction and will be fixed in a future release.*

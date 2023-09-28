@@ -62,9 +62,53 @@ The figure above presents a feature model with an intentional defects (it is in 
 
 On the basis of this abstract syntax we can begin to construct the representation of our model in CLIF. Our goal is to provide a representation in logic for each semantically significant element of the model.
 
-## Defining the translation for elements.
+## Defining the translation for elements
 
-# An example case - RECOCOS
+### "elementTypes" and "elementTranslationRules"
+
+The simplest translation that can be done is to directly represent a model element as a formula. This formula can only draw upon the information of the element, though it can also make use of the properties to, e.g., generate the symbols for an enumeration, in which case we can specify this as well. Simply put, all we're doing is defining which element types (i.e. the types declared in the abstract syntax) are going to be translated only on their own basis. We define these types in the _"element\_types"_ attribute which is a list of these types.
+
+For each of the types in that list, we define a set of (object) attributes that specify how to construct the CLIF formulas from the information in the model. We have one attribute named `param` that defines the placeholder for the element's _ID_ in the actual formula.
+With this placeholder, we can then write the `constraint` attribute, which specifies the actual CLIF formula providing the semantics.
+In general, when it comes to the elements themselves, we use their translation as a way to use their IDs as finite domain variables for the solver (since this is what interests us after all). We therefore translate them as unary predicates that serve as type constraints on these variables. In the specific case of enumerations, the type constraint predicate is actually binary, since we need to define the allowed symbols for the enumeration. With this in mind, we can take these values from one of the properties defined on the element. In this case, there is an attribute named `enumMapping` that takes its values from the `PossibleValues` property (searched by name, so make sure your properties have unique names for a given element type), and then provide a placeholder which will be used in the `constraint` to define the list of symbols in the enumeration. We do expect the property to be declared (**FOR NOW**) as having a `String` type and having a set of values in a single string connected by commas with no spaces. For now the predicates we can handle for the types are:
+
+* `(bool <someID>)` Boolean variable.
+* `(enum (<set of symbols>) <someID>) Enumeration Variable.
+* `(int <someID>)` Integer Variable.
+
+Let's now examine how we translate the three types of features available in our Feature Model:
+
+```json
+{
+  "elementTypes": [
+    "ConcreteFeature",
+    "RootFeature",
+    "AbstractFeature"
+  ],
+  "elementTranslationRules": {
+    "RootFeature": {
+      "param": "F",
+      "constraint": "(and (bool UUID_F) (= UUID_F 1))",
+      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+      "deselectedConstraint": "(= 0 1)"
+    },
+    "AbstractFeature": {
+      "param": "F",
+      "constraint": "(bool UUID_F)",
+      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+      "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
+    },
+    "ConcreteFeature": {
+      "param": "F",
+      "constraint": "(bool UUID_F)",
+      "selectedConstraint": "(and (bool UUID_F) (= UUID_F 1))",
+      "deselectedConstraint": "(and (bool UUID_F) (= UUID_F 0))"
+    }
+  }
+}
+```
+
+# A second example case - RECOCOS
 
 We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.
 
@@ -106,15 +150,8 @@ The JSON we must construct is composed of a series of attributes that define how
 **Keep in mind that every attribute we'll examine will be part of a larger object which forms the complete semantics specification. So to use the example provided below, you would need to combine all of these subsections.**
 
 ### "elementTypes" and "elementTranslationRules"
-The simplest translation that can be done is to directly represent a model element as a formula. This formula can only draw upon the information of the element, though it can also make use of the properties to, e.g., generate the symbols for an enumeration, in which case we can specify this aswell. Simply put, all we're doing is defining which element types (i.e. the types declared in the abstract syntax) are going to be translated only on their own basis. We define these types in the _"element\_types"_ attribute which is a list of these types.
 
-For each of the types in that list, we define a set of (object) attributes that specify how to construct the CLIF formulas from the information in the model. We have one attribute named `param` that defines the placeholder for the element's _ID_ in the actual formula.
-With this placeholder, we can then write the `constraint` attribute, which specifies the actual CLIF formula providing the semantics.
-In general, when it comes to the elements themselves, we use their translation as a way to use their IDs as finite domain variables for the solver (since this is what interests us after all). We therefore translate them as unary predicates that serve as type constraints on these variables. In the specific case of enumerations, the type constraint predicate is actually binary, since we need to define the allowed symbols for the enumeration. With this in mind, we can take these value from one of the properties defined on the element. In this case, there is an attribute named `enumMapping` that takes its values from the `PossibleValues` property (searched by name, so make sure your properties have unique names for a given element type),  and then provide a placeholder which will be used in the `constraint` to define the list of symbols in the enumeration. We do expect the property to be declared (**FOR NOW**) as having a `String` type and having a set of values in a single string connected by commas with no spaces. For now the predicates we can handle for the types are:
-
-* `(bool <someID>)` Boolean variable.
-* `(enum (<set of symbols>) <someID>) Enumeration Variable.
-* `(int <someID>)` Integer Variable.
+As explained before for feature models, we provide the translation of the elements that depend only on themselves and their attributes.
 
 Here then, we present the translations of three element types, **Goals** (Green parallelograms on the left) and **Operationalizations** (hexagons), which correspond to boolean variables in the semantics, and **Context Variables** (blue squares) which correspond to enumerations.
  

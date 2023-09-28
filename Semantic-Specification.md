@@ -193,6 +193,69 @@ To obtain, for example, the ``min`` value for the **Cardinality** elements, we d
 
 Finally, it is worth noting that since the bundle can have multiple types, it has been defined that the constraint can be an object and not just a string. Therefore, the `relationReificationPropertySchema`'s definition of 'type' will be used to determine the correct constraint to apply given the type defined in the attibute. *NOTE: This behavior is therefore different from that used for determining the types of the other relations and unfortunately is again tied to limitations of how VariaMos Types elements*.
 
+```json
+"relationReificationTypes": [
+  "Bundle"
+],
+"relationReificationTranslationRules":{
+  "Bundle": {
+    "param": [
+      "F",
+      "Xs",
+      "min",
+      "max"
+    ],
+    "paramMapping": {
+      "inboundEdges": {
+        "unique": true,
+        "var": "F"
+      },
+      "outboundEdges": {
+        "unique": false,
+        "var": "Xs"
+      }
+    },
+    "constraint": {
+      "Or": "(and (=< F (sum(Xs))) (=< (sum(Xs)) (F * len(Xs))) )",
+      "And": "(= (sum(Xs)) (F * len(Xs)))",
+      "Xor": "(= (sum(Xs)) F )",
+      "Range": "(and (=< (F * min) (sum(Xs))) (=< (sum(Xs)) (F * max)) )"
+    }
+  }
+},
+"relationReificationTypeDependentExpansions": {
+  "Bundle": {
+    "Range": [
+      "max",
+      "min"
+    ]
+  }
+},
+"relationReificationPropertySchema": {
+  "type": {
+    "index": 0,
+    "key": "value"
+  },
+  "min": {
+    "index": 1,
+    "key": "value"
+  },
+  "max": {
+    "index": 2,
+    "key": "value"
+  }
+},
+"relationReificationExpansions": {
+  "params": [
+    "Xs"
+  ],
+  "functions": [
+    "sum",
+    "len"
+  ]
+},
+```
+
 # A second example case - RECOCOS
 
 We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.

@@ -129,6 +129,55 @@ In the case of feature models, since selection status is a special property that
 
 These rules are designed specifically to provide translations for edges between nodes in the model. We suppose the edges themselves have no variable associated to them and instead, we obtain two bindings. The first is that of the **source** of the edge and the second is always bound to the **target** of the edge. We can then use these nodes' _IDs_ in the ``constraint``.
 
+```json
+"relationTypes": [
+  "Mandatory",
+  "Optional",
+  "Includes",
+  "Excludes"
+  "Range",
+  "Xor",
+  "And",
+  "Or"
+],
+"relationPropertySchema": {
+  "type": {
+    "index": 0,
+    "key": "value"
+  }
+},
+"relationTranslationRules": {
+  "Excludes": {
+    "params": [
+      "F1",
+      "F2"
+    ],
+    "constraint": "(=< (UUID_F1 + UUID_F2) 1)"
+  },
+  "Includes": {
+    "params": [
+      "F1",
+      "F2"
+    ],
+    "constraint": "(>= UUID_F2 UUID_F1)"
+  },
+  "Optional": {
+    "params": [
+      "F1",
+      "F2"
+    ],
+    "constraint": "(>= UUID_F1 UUID_F2)"
+  },
+  "Mandatory": {
+    "params": [
+      "F1",
+      "F2"
+    ],
+    "constraint": "(= UUID_F1 UUID_F2)"
+  }
+}
+```
+
 # A second example case - RECOCOS
 
 We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.

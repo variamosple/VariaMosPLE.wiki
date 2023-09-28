@@ -107,6 +107,27 @@ Let's now examine how we translate the three types of features available in our 
   }
 }
 ```
+Here we first define an attribute `elementTypes` that contains a list of all the element types that are to be translated. Note that we have not yet talked about the bundles, since they are translated in a different manner. So, for now, we focus primarily only on the features.
+With this done, we define the `elementTranslationRules`, an object whose attributes define how each of the element types define before in the `elementTypes` list is translated into a CLIF sentence. Considering what was mentioned before, it should be clear that each feature type has its own equation template. In this case we prepend `UUID_` to the template since translations into the solvers require that we guarantee that a letter is the first character of a variable, moreover, for SWI-Prolog in particular, it must be a capital letter, hence we simply add this prefix to ensure that everything is represented correctly for the solvers. *NOTE: This is a temporary restriction and will be fixed in a future release.*
+
+In the case of feature models, since selection status is a special property that is highly important, we also provide two additional attributes that can be set: `selectedConstraint` and `deselectedConstraint` which are alternative constraints that are used in place of the default constraint in case a feature has been selected or deselected respectively.
+
+## Attributes, Individual Cardinalities, and `hierarchyTypes` and `hierarchyTranslationRules`
+
+*NOTE: These will be presented in the second example case. For various reasons, the behavior of the solvers when attributes are present on feature models is less than ideal, in particular, they will simply cycle through all the possible values of the attributes as distinct solutions instead of enumerating different feature combinations as a priority. It is for this reason that while available, it is not yet desirable to use the features attribute's for analysis*
+
+*NOTE 2: Individual cardinalities pose similar problems as before. These are available in the semantics but they involve some more complex manipulations that are unnecessary for a basic understanding of the system, they are therefore ignored for now*
+
+*NOTE 3: There exist translation rules for elements whose translation is sensitive to their position in a tree-like hierarchy, like the root features, but that require information about their parents/descendants. Therefore, for now, these are not used for feature models but are a required parameter for the semantics specification, they are therefore just listed as empty.*
+
+```json
+"hierarchyTypes":[],
+"hierarchyTranslationRules":{},
+```
+
+## "relationTypes", "relationTranslationRules" and "relationPropertySchema"
+
+These rules are designed specifically to provide translations for edges between nodes in the model. We suppose the edges themselves have no variable associated to them and instead, we obtain two bindings. The first is that of the **source** of the edge and the second is always bound to the **target** of the edge. We can then use these nodes' _IDs_ in the ``constraint``.
 
 # A second example case - RECOCOS
 

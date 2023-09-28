@@ -178,6 +178,8 @@ These rules are designed specifically to provide translations for edges between 
 }
 ```
 
+It's important to recognize that feature models type the relations through an attribute of the relation. For this reason, we provide a special attribute in the semantic definition `relationPropertySchema` whose attribute `type` tells the system that instead of using the default relation type to determine the *type* of the relation, it must perform a lookup on the properties of the relation to determine its type. These allowed types are then listed in the list `relationTypes`. Concretely, this definition defines that it must look in the properties *list* of the relation and check the 1st (0 in programming order) element, and lookup the attribute whose key is `value`. *NOTE: This is unfortunately tied to limitations of the mxgraph system, and will hopefully be improved in a future release*. 
+
 # A second example case - RECOCOS
 
 We will examine the construction of the logical semantics of a complex language, namely the RECOCOS language that is an evolution of the KAOS variant presented in "[Using constraint programming to manage configurations in self-adaptive systems](https://hal.science/docs/00/74/77/23/PDF/CO_COMSI-2012-04-0066.R1_Sawyer-Full-Text.pdf)" by Sawyer et al.
